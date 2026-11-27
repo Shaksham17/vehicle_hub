@@ -1,0 +1,316 @@
+/* ============================================
+   TERMS & PRIVACY PAGE STYLES
+   ============================================ */
+
+   .terms-page {
+    min-height: 100vh;
+    padding: 2rem;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+  }
+  
+  .terms-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  }
+  
+  /* Back Link */
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    margin-bottom: 1.5rem;
+  }
+  
+  .back-link:hover {
+    color: #f97316;
+    transform: translateX(-5px);
+  }
+  
+  /* Header */
+  .terms-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .terms-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+  }
+  
+  .terms-header p {
+    color: #94a3b8;
+    font-size: 0.9rem;
+  }
+  
+  .terms-badge {
+    display: inline-block;
+    padding: 0.4rem 1.2rem;
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 50px;
+    color: #10b981;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-top: 0.5rem;
+  }
+  
+  .privacy-badge {
+    background: rgba(59, 130, 246, 0.15);
+    border-color: rgba(59, 130, 246, 0.2);
+    color: #3b82f6;
+  }
+  
+  /* Content */
+  .terms-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  .terms-section {
+    background: rgba(15, 23, 42, 0.3);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    transition: all 0.3s ease;
+  }
+  
+  .terms-section:hover {
+    border-color: rgba(249, 115, 22, 0.1);
+    background: rgba(15, 23, 42, 0.4);
+  }
+  
+  .terms-section h2 {
+    color: #f97316;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+  }
+  
+  .terms-section h4 {
+    color: #e2e8f0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin: 1rem 0 0.3rem;
+  }
+  
+  .terms-section p {
+    color: #94a3b8;
+    line-height: 1.8;
+    font-size: 0.95rem;
+  }
+  
+  .terms-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0;
+  }
+  
+  .terms-section ul li {
+    color: #94a3b8;
+    padding: 0.3rem 0 0.3rem 1.5rem;
+    position: relative;
+    line-height: 1.6;
+    font-size: 0.95rem;
+  }
+  
+  .terms-section ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: #f97316;
+  }
+  
+  .terms-section ul li strong {
+    color: #e2e8f0;
+  }
+  
+  .terms-section a {
+    color: #f97316;
+    text-decoration: none;
+  }
+  
+  .terms-section a:hover {
+    text-decoration: underline;
+  }
+  
+  /* Agreement Section */
+  .terms-agreement {
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(234, 88, 12, 0.05));
+    border: 1px solid rgba(249, 115, 22, 0.15);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    margin-top: 1rem;
+  }
+  
+  .terms-agreement h3 {
+    color: #ffffff;
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .terms-agreement p {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+  
+  .btn-agree {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 2.5rem;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    border: none;
+    border-radius: 10px;
+    color: #0f172a;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-agree:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(249, 115, 22, 0.3);
+  }
+  
+  .privacy-btn {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+  }
+  
+  .privacy-btn:hover {
+    box-shadow: 0 8px 30px rgba(59, 130, 246, 0.3);
+  }
+  
+  /* Footer */
+  .terms-footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .terms-footer p {
+    color: #64748b;
+    font-size: 0.85rem;
+  }
+  
+  .terms-footer a {
+    color: #f97316;
+    text-decoration: none;
+  }
+  
+  .terms-footer a:hover {
+    text-decoration: underline;
+  }
+  
+  /* ============================================
+     RESPONSIVE
+     ============================================ */
+  
+  @media (max-width: 768px) {
+    .terms-page {
+      padding: 1rem;
+    }
+  
+    .terms-container {
+      padding: 1.5rem;
+      border-radius: 18px;
+    }
+  
+    .terms-header h1 {
+      font-size: 2rem;
+    }
+  
+    .terms-section {
+      padding: 1.2rem;
+    }
+  
+    .terms-section h2 {
+      font-size: 1.1rem;
+    }
+  
+    .terms-agreement {
+      padding: 1.5rem;
+    }
+  
+    .btn-agree {
+      padding: 0.7rem 1.8rem;
+      font-size: 0.9rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .terms-page {
+      padding: 0.5rem;
+    }
+  
+    .terms-container {
+      padding: 1rem;
+      border-radius: 14px;
+    }
+  
+    .terms-header h1 {
+      font-size: 1.5rem;
+    }
+  
+    .terms-badge {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.8rem;
+    }
+  
+    .terms-section {
+      padding: 0.8rem;
+    }
+  
+    .terms-section ul li {
+      font-size: 0.85rem;
+      padding: 0.2rem 0 0.2rem 1.2rem;
+    }
+  
+    .terms-section p {
+      font-size: 0.85rem;
+    }
+  
+    .terms-agreement {
+      padding: 1rem;
+    }
+  
+    .terms-agreement h3 {
+      font-size: 1.1rem;
+    }
+  
+    .terms-agreement p {
+      font-size: 0.85rem;
+    }
+  
+    .btn-agree {
+      padding: 0.6rem 1.5rem;
+      font-size: 0.85rem;
+      width: 100%;
+      justify-content: center;
+    }
+  
+    .back-link {
+      font-size: 0.8rem;
+    }
+  }

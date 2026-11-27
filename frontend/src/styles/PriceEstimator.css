@@ -1,0 +1,829 @@
+/* ============================================
+   PRICE ESTIMATOR STYLES
+   ============================================ */
+
+   .price-estimator {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .estimator-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  
+  .estimator-header h3 {
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  
+  .header-icon {
+    font-size: 1.2rem;
+  }
+  
+  .estimator-header p {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    margin: 0;
+  }
+  
+  /* ===== FORM ===== */
+  .estimator-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  
+  .form-group label {
+    color: #e2e8f0;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  
+  /* Type Selector */
+  .type-selector {
+    display: flex;
+    gap: 0.5rem;
+  }
+  
+  .type-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.6rem;
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .type-btn:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+  
+  .type-btn.selected {
+    border-width: 2px;
+  }
+  
+  .type-btn svg {
+    font-size: 1.2rem;
+  }
+  
+  .type-btn span {
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  
+  /* Condition Selector */
+  .condition-selector {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+  
+  .condition-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.6rem 0.3rem;
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .condition-btn:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+  
+  .condition-btn.selected {
+    border-width: 2px;
+  }
+  
+  .condition-emoji {
+    font-size: 1.2rem;
+  }
+  
+  .condition-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #e2e8f0;
+  }
+  
+  .condition-desc {
+    font-size: 0.6rem;
+    color: #94a3b8;
+  }
+  
+  /* Inputs */
+  .estimator-select,
+  .estimator-input {
+    padding: 0.6rem 0.8rem;
+    background: rgba(15, 23, 42, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.3s ease;
+    width: 100%;
+  }
+  
+  .estimator-select:focus,
+  .estimator-input:focus {
+    border-color: #f97316;
+    background: rgba(15, 23, 42, 0.8);
+  }
+  
+  .estimator-select option {
+    background: #1e293b;
+    color: #e2e8f0;
+  }
+  
+  /* Estimate Button */
+  .estimate-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .estimate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  }
+  
+  .estimate-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+  
+  .estimate-btn .loader {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  
+  /* ===== RESULTS ===== */
+  .estimator-results {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(15, 23, 42, 0.4);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .result-price-section {
+    text-align: center;
+  }
+  
+  .estimated-price {
+    margin-bottom: 1rem;
+  }
+  
+  .price-label {
+    display: block;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    margin-bottom: 0.2rem;
+  }
+  
+  .price-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+  }
+  
+  .rupee-icon {
+    font-size: 1.8rem;
+  }
+  
+  .price-range span {
+    display: block;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+  }
+  
+  .range-values {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  
+  .range-min,
+  .range-max {
+    color: #e2e8f0;
+    font-weight: 500;
+    font-size: 0.9rem;
+    min-width: 80px;
+  }
+  
+  .range-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .range-fill {
+    height: 100%;
+    border-radius: 4px;
+    position: relative;
+  }
+  
+  .range-fill::after {
+    content: '';
+    position: absolute;
+    right: -4px;
+    top: -2px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: inherit;
+  }
+  
+  /* Detail Toggle */
+  .detail-toggle {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: color 0.3s ease;
+  }
+  
+  .detail-toggle:hover {
+    color: #f97316;
+  }
+  
+  /* Price Breakdown */
+  .price-breakdown {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .price-breakdown h4 {
+    color: #e2e8f0;
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+  }
+  
+  .breakdown-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  
+  .breakdown-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+  }
+  
+  .breakdown-item.positive {
+    color: #10b981;
+  }
+  
+  .breakdown-item.negative {
+    color: #ef4444;
+  }
+  
+  .breakdown-item.total {
+    border-top: 2px solid rgba(255, 255, 255, 0.05);
+    padding-top: 0.6rem;
+    margin-top: 0.3rem;
+    font-weight: 600;
+  }
+  
+  .breakdown-label {
+    color: #94a3b8;
+  }
+  
+  .breakdown-value {
+    color: #e2e8f0;
+    font-weight: 500;
+  }
+  
+  .breakdown-item.positive .breakdown-value {
+    color: #10b981;
+  }
+  
+  .breakdown-item.negative .breakdown-value {
+    color: #ef4444;
+  }
+  
+  /* Market Comparison */
+  .market-comparison {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .market-comparison h4 {
+    color: #e2e8f0;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .market-comparison p {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    margin-bottom: 0.8rem;
+  }
+  
+  .comparison-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+  
+  .comparison-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 8px;
+  }
+  
+  .stat-label {
+    color: #94a3b8;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .stat-value {
+    color: #e2e8f0;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  
+  /* Result Actions */
+  .result-actions {
+    margin-top: 1rem;
+  }
+  
+  .use-price-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .use-price-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* ===== ERROR ===== */
+  .estimator-error {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1rem;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: 10px;
+    color: #fca5a5;
+    margin-top: 1rem;
+  }
+  
+  /* ============================================
+     RESPONSIVE
+     ============================================ */
+  
+  @media (max-width: 768px) {
+    .price-estimator {
+      padding: 1rem;
+    }
+  
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  
+    .type-selector {
+      flex-direction: row;
+    }
+  
+    .condition-selector {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  
+    .price-value {
+      font-size: 2rem;
+    }
+  
+    .comparison-stats {
+      grid-template-columns: 1fr;
+    }
+  
+    .range-values {
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+  
+    .range-bar {
+      width: 100%;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .type-btn {
+      padding: 0.4rem;
+      font-size: 0.8rem;
+    }
+  
+    .type-btn svg {
+      font-size: 1rem;
+    }
+  
+    .condition-btn {
+      padding: 0.4rem 0.2rem;
+    }
+  
+    .condition-emoji {
+      font-size: 1rem;
+    }
+  
+    .condition-label {
+      font-size: 0.65rem;
+    }
+  
+    .price-value {
+      font-size: 1.5rem;
+    }
+  
+    .estimator-results {
+      padding: 1rem;
+    }
+  }/* ===== RESULT ACTIONS - UPDATED ===== */
+.result-actions {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1rem;
+  }
+  
+  .use-price-btn {
+    flex: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .use-price-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  }
+  
+  .recalculate-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: #94a3b8;
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .recalculate-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+  }
+  
+  /* ============================================
+     RESPONSIVE - UPDATED
+     ============================================ */
+  
+  @media (max-width: 768px) {
+    .result-actions {
+      flex-direction: column;
+    }
+  
+    .use-price-btn,
+    .recalculate-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }/* ===== SEARCH SELECT ===== */
+.search-select-container {
+    position: relative;
+  }
+  
+  .search-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  
+  .search-icon {
+    position: absolute;
+    left: 0.8rem;
+    color: #64748b;
+  }
+  
+  .search-select-input {
+    width: 100%;
+    padding: 0.6rem 0.8rem 0.6rem 2.5rem;
+    background: rgba(15, 23, 42, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.3s ease;
+  }
+  
+  .search-select-input:focus {
+    border-color: #f97316;
+  }
+  
+  .search-select-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 200px;
+    overflow-y: auto;
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    margin-top: 0.3rem;
+    z-index: 10;
+    display: none;
+  }
+  
+  .search-select-container:focus-within .search-select-dropdown {
+    display: block;
+  }
+  
+  .search-select-item {
+    padding: 0.6rem 0.8rem;
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .search-select-item:hover {
+    background: rgba(249, 115, 22, 0.1);
+    color: #f97316;
+  }
+  
+  .search-select-item.selected {
+    background: rgba(249, 115, 22, 0.15);
+    color: #f97316;
+  }
+  
+  .search-select-empty {
+    padding: 0.6rem 0.8rem;
+    color: #94a3b8;
+    text-align: center;
+  }
+  
+  /* ===== FIELD ICONS ===== */
+  .field-icon {
+    font-size: 0.8rem;
+    color: #f97316;
+    margin-right: 0.3rem;
+  }
+  
+  /* ===== CONFIDENCE BADGE ===== */
+  .confidence-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.2rem 0.6rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    margin-top: 0.2rem;
+  }
+  
+  /* ===== ADVANCED OPTIONS ===== */
+  .advanced-options {
+    margin: 0.5rem 0;
+  }
+  
+  .advanced-options summary {
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 0.4rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+  
+  .advanced-options summary:hover {
+    color: #f97316;
+  }
+  
+  .advanced-options summary::-webkit-details-marker {
+    color: #f97316;
+  }
+  
+  .advanced-fields {
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    margin-top: 0.5rem;
+  }
+  
+  /* ===== CHECKBOX GROUP ===== */
+  .checkbox-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+  
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  
+  .checkbox-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #f97316;
+    cursor: pointer;
+  }
+  
+  .checkbox-label:hover {
+    color: #e2e8f0;
+  }
+  
+  /* ============================================
+     RESPONSIVE
+     ============================================ */
+  
+  @media (max-width: 768px) {
+    .checkbox-group {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+  
+    .search-select-dropdown {
+      max-height: 150px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .search-select-input {
+      font-size: 0.8rem;
+      padding: 0.5rem 0.6rem 0.5rem 2rem;
+    }
+  
+    .search-icon {
+      font-size: 0.8rem;
+      left: 0.6rem;
+    }
+  
+    .advanced-options summary {
+      font-size: 0.8rem;
+    }
+  
+    .checkbox-label {
+      font-size: 0.75rem;
+    }
+  }/* ===== SPINNER ===== */
+.spinner-icon {
+    position: absolute;
+    right: 0.8rem;
+    color: #f97316;
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  
+  /* ===== DROPDOWN IMPROVEMENTS ===== */
+  .search-select-dropdown {
+    max-height: 200px;
+    overflow-y: auto;
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    margin-top: 0.3rem;
+    z-index: 10;
+    display: block;
+  }
+  
+  .search-select-dropdown::-webkit-scrollbar {
+    width: 4px;
+  }
+  
+  .search-select-dropdown::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .search-select-dropdown::-webkit-scrollbar-thumb {
+    background: rgba(249, 115, 22, 0.3);
+    border-radius: 4px;
+  }
+  
+  .search-select-item {
+    padding: 0.6rem 0.8rem;
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .search-select-item:hover {
+    background: rgba(249, 115, 22, 0.1);
+    color: #f97316;
+  }
+  
+  .search-select-item.selected {
+    background: rgba(249, 115, 22, 0.15);
+    color: #f97316;
+  }
+  
+  .search-select-empty {
+    padding: 0.6rem 0.8rem;
+    color: #94a3b8;
+    text-align: center;
+  }
+  
+  /* ===== SELECT DISABLED STATE ===== */
+  .estimator-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }

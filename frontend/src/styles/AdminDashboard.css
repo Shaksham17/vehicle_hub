@@ -1,0 +1,1264 @@
+/* ============================================
+   ADMIN DASHBOARD - SPACIOUS & MODERN
+   ============================================ */
+
+/* ===== BASE LAYOUT ===== */
+.admin-dashboard {
+    display: flex;
+    min-height: 100vh;
+    background: #0f172a;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  
+  /* ===== SIDEBAR ===== */
+  .admin-sidebar {
+    width: 260px;
+    background: #1e293b;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1.5rem 1rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    overflow-y: auto;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .admin-sidebar.collapsed {
+    width: 70px;
+  }
+  
+  .admin-sidebar.collapsed .sidebar-header h2,
+  .admin-sidebar.collapsed .sidebar-link span,
+  .admin-sidebar.collapsed .sidebar-link .link-label {
+    display: none;
+  }
+  
+  .admin-sidebar.collapsed .sidebar-link {
+    justify-content: center;
+    padding: 0.8rem;
+  }
+  
+  .admin-sidebar.collapsed .sidebar-link svg {
+    font-size: 1.3rem;
+    margin: 0;
+  }
+  
+  /* Sidebar Toggle Button */
+  .sidebar-toggle {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.3rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+  }
+  
+  .sidebar-toggle:hover {
+    color: #f97316;
+    background: rgba(249, 115, 22, 0.1);
+  }
+  
+  .admin-sidebar.collapsed .sidebar-toggle {
+    right: 0.5rem;
+  }
+  
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  
+  .sidebar-icon {
+    font-size: 1.8rem;
+    color: #f97316;
+  }
+  
+  .sidebar-header h2 {
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin: 0;
+    white-space: nowrap;
+  }
+  
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    flex: 1;
+  }
+  
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem 1rem;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    width: 100%;
+    text-align: left;
+    position: relative;
+  }
+  
+  .sidebar-link:hover {
+    background: rgba(249, 115, 22, 0.08);
+    color: #f97316;
+  }
+  
+  .sidebar-link.active {
+    background: rgba(249, 115, 22, 0.12);
+    color: #f97316;
+  }
+  
+  .sidebar-link .badge {
+    background: #f97316;
+    color: #0f172a;
+    font-size: 0.7rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 20px;
+    font-weight: 600;
+    margin-left: auto;
+  }
+  
+  .sidebar-link.logout {
+    margin-top: auto;
+    color: #ef4444;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 1rem;
+  }
+  
+  .sidebar-link.logout:hover {
+    background: rgba(239, 68, 68, 0.1);
+  }
+  
+  /* ===== MAIN CONTENT ===== */
+  .admin-content {
+    margin-left: 260px;
+    flex: 1;
+    padding: 2rem 2.5rem;
+    min-height: 100vh;
+    transition: margin-left 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  
+  .admin-sidebar.collapsed ~ .admin-content {
+    margin-left: 70px;
+  }
+  
+  /* ===== ADMIN HEADER ===== */
+  .admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .admin-header h1 {
+    color: #ffffff;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0;
+  }
+  
+  .admin-user {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: #94a3b8;
+  }
+  
+  .admin-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  
+  /* ===== STATS GRID ===== */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  
+  .stat-card {
+    background: #1e293b;
+    padding: 1.5rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+  }
+  
+  .stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(249, 115, 22, 0.2);
+  }
+  
+  .stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+  }
+  
+  .stat-icon.users {
+    background: rgba(59, 130, 246, 0.15);
+    color: #3b82f6;
+  }
+  
+  .stat-icon.vehicles {
+    background: rgba(249, 115, 22, 0.15);
+    color: #f97316;
+  }
+  
+  .stat-icon.admins {
+    background: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+  }
+  
+  .stat-icon.pending {
+    background: rgba(234, 179, 8, 0.15);
+    color: #eab308;
+  }
+  
+  .stat-info h3 {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin: 0;
+  }
+  
+  .stat-info p {
+    color: #ffffff;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0;
+  }
+  
+  /* ===== VEHICLE DETAIL MODAL ===== */
+  .vehicle-detail-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  
+  .modal-content {
+    background: #1e293b;
+    border-radius: 20px;
+    max-width: 900px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8);
+  }
+  
+  .modal-content::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .modal-content::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  
+  .modal-content::-webkit-scrollbar-thumb {
+    background: #f97316;
+    border-radius: 3px;
+  }
+  
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    position: sticky;
+    top: 0;
+    background: #1e293b;
+    z-index: 10;
+    border-radius: 20px 20px 0 0;
+  }
+  
+  .modal-header h2 {
+    color: #ffffff;
+    font-size: 1.3rem;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  
+  .modal-close {
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    color: #94a3b8;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .modal-close:hover {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+    transform: rotate(90deg);
+  }
+  
+  .modal-body {
+    padding: 2rem;
+  }
+  
+  .vehicle-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  
+  .detail-image-section img {
+    width: 100%;
+    border-radius: 12px;
+    object-fit: cover;
+    max-height: 300px;
+  }
+  
+  .detail-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  
+  .detail-thumbnails img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+  }
+  
+  .detail-thumbnails img:hover {
+    border-color: #f97316;
+  }
+  
+  .detail-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .detail-info .vehicle-title {
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin: 0;
+  }
+  
+  .detail-info .vehicle-price {
+    font-size: 2rem;
+    color: #f97316;
+    font-weight: 700;
+  }
+  
+  .detail-info .vehicle-description {
+    color: #94a3b8;
+    line-height: 1.8;
+  }
+  
+  .detail-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+  
+  .detail-meta-item {
+    display: flex;
+    flex-direction: column;
+    background: rgba(15, 23, 42, 0.4);
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+  }
+  
+  .detail-meta-item .label {
+    color: #64748b;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .detail-meta-item .value {
+    color: #e2e8f0;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  
+  .detail-owner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(15, 23, 42, 0.4);
+    border-radius: 10px;
+  }
+  
+  .detail-owner-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  
+  .detail-owner-info .name {
+    color: #e2e8f0;
+    font-weight: 500;
+  }
+  
+  .detail-owner-info .email {
+    color: #94a3b8;
+    font-size: 0.85rem;
+  }
+  
+  .detail-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  
+  .detail-status.pending {
+    background: rgba(234, 179, 8, 0.15);
+    color: #eab308;
+  }
+  
+  .detail-status.approved {
+    background: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+  }
+  
+  .detail-status.rejected {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+  }
+  
+  .modal-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .btn-approve {
+    padding: 0.8rem 2rem;
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-approve:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(16, 185, 129, 0.3);
+  }
+  
+  .btn-reject {
+    padding: 0.8rem 2rem;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-reject:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(239, 68, 68, 0.3);
+  }
+  
+  .btn-close-modal {
+    padding: 0.8rem 2rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: #94a3b8;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-close-modal:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+  }
+  
+  /* Rejection Reason Input */
+  .rejection-input {
+    margin-top: 1rem;
+  }
+  
+  .rejection-input label {
+    display: block;
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+  }
+  
+  .rejection-input textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: #0f172a;
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    color: #e2e8f0;
+    font-size: 0.95rem;
+    resize: vertical;
+    min-height: 60px;
+    transition: all 0.3s ease;
+  }
+  
+  .rejection-input textarea:focus {
+    outline: none;
+    border-color: #ef4444;
+  }
+  
+  /* ===== TABLE ===== */
+  .table-toolbar {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #1e293b;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    flex: 1;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .search-box input {
+    background: transparent;
+    border: none;
+    color: #e2e8f0;
+    font-size: 0.95rem;
+    outline: none;
+    flex: 1;
+  }
+  
+  .search-box input::placeholder {
+    color: #64748b;
+  }
+  
+  .filter-select {
+    padding: 0.5rem 1rem;
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    color: #e2e8f0;
+    font-size: 0.95rem;
+    outline: none;
+    min-width: 150px;
+  }
+  
+  .filter-select option {
+    background: #1e293b;
+    color: #e2e8f0;
+  }
+  
+  .table-container {
+    background: #1e293b;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .admin-table thead {
+    background: #0f172a;
+  }
+  
+  .admin-table th {
+    padding: 1rem 1.2rem;
+    text-align: left;
+    color: #94a3b8;
+    font-weight: 500;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .admin-table td {
+    padding: 0.8rem 1.2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    color: #e2e8f0;
+    vertical-align: middle;
+  }
+  
+  .admin-table tbody tr {
+    transition: all 0.3s ease;
+  }
+  
+  .admin-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  
+  .admin-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  
+  .vehicle-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  
+  .vehicle-cell img {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+  
+  .vehicle-cell .vehicle-placeholder {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    background: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+  }
+  
+  .vehicle-cell .vehicle-name {
+    font-weight: 500;
+  }
+  
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+  
+  .status-badge.pending {
+    background: rgba(234, 179, 8, 0.15);
+    color: #eab308;
+  }
+  
+  .status-badge.approved {
+    background: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+  }
+  
+  .status-badge.rejected {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+  }
+  
+  .action-buttons {
+    display: flex;
+    gap: 0.5rem;
+  }
+  
+  .action-buttons button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .btn-view {
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+  }
+  
+  .btn-view:hover {
+    background: #3b82f6;
+    color: #ffffff;
+  }
+  
+  .btn-delete {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+  }
+  
+  .btn-delete:hover {
+    background: #ef4444;
+    color: #ffffff;
+  }
+  
+  /* ===== PENDING REQUESTS SECTION ===== */
+  .pending-section {
+    background: #1e293b;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .pending-section .section-title {
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .pending-section .section-title .pending-count {
+    background: #eab308;
+    color: #0f172a;
+    padding: 0.1rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+  }
+  
+  .pending-request-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    background: rgba(15, 23, 42, 0.3);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+  }
+  
+  .pending-request-item:hover {
+    background: rgba(15, 23, 42, 0.5);
+  }
+  
+  .pending-request-item .request-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  
+  .pending-request-item .request-title {
+    color: #e2e8f0;
+    font-weight: 500;
+  }
+  
+  .pending-request-item .request-meta {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    display: flex;
+    gap: 1rem;
+  }
+  
+  .pending-request-item .request-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+  
+  /* ===== LOADING ===== */
+  .admin-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    gap: 1rem;
+  }
+  
+  .loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(249, 115, 22, 0.1);
+    border-top-color: #f97316;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  
+  .admin-loading p {
+    color: #94a3b8;
+  }
+  
+  /* ============================================
+     RESPONSIVE
+     ============================================ */
+  
+  @media (max-width: 1200px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .vehicle-detail-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  @media (max-width: 992px) {
+    .admin-sidebar {
+      width: 200px;
+    }
+    
+    .admin-sidebar.collapsed {
+      width: 60px;
+    }
+    
+    .admin-content {
+      margin-left: 200px;
+      padding: 1.5rem;
+    }
+    
+    .admin-sidebar.collapsed ~ .admin-content {
+      margin-left: 60px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .admin-sidebar {
+      width: 60px;
+      padding: 1rem 0.5rem;
+    }
+    
+    .admin-sidebar .sidebar-header h2,
+    .admin-sidebar .sidebar-link span {
+      display: none;
+    }
+    
+    .admin-sidebar .sidebar-link {
+      justify-content: center;
+      padding: 0.8rem;
+    }
+    
+    .admin-sidebar .sidebar-link svg {
+      font-size: 1.3rem;
+      margin: 0;
+    }
+    
+    .admin-sidebar .sidebar-toggle {
+      display: none;
+    }
+    
+    .admin-content {
+      margin-left: 60px;
+      padding: 1rem;
+    }
+    
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .admin-table {
+      font-size: 0.85rem;
+    }
+    
+    .admin-table th,
+    .admin-table td {
+      padding: 0.6rem 0.8rem;
+    }
+    
+    .vehicle-cell img {
+      width: 40px;
+      height: 40px;
+    }
+    
+    .table-toolbar {
+      flex-direction: column;
+    }
+    
+    .modal-content {
+      max-width: 100%;
+      margin: 0.5rem;
+    }
+    
+    .modal-body {
+      padding: 1rem;
+    }
+    
+    .detail-meta {
+      grid-template-columns: 1fr;
+    }
+    
+    .modal-actions {
+      flex-direction: column;
+    }
+    
+    .modal-actions button {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .admin-content {
+      padding: 0.8rem;
+    }
+    
+    .admin-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    
+    .admin-header h1 {
+      font-size: 1.3rem;
+    }
+    
+    .stat-card {
+      padding: 1rem;
+    }
+    
+    .stat-info p {
+      font-size: 1.3rem;
+    }
+    
+    .modal-header h2 {
+      font-size: 1rem;
+    }
+    
+    .detail-info .vehicle-price {
+      font-size: 1.5rem;
+    }
+  }/* ============================================
+   VEHICLES BY TYPE - ATTRACTIVE SECTION
+   ============================================ */
+
+.vehicles-by-type-section {
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 1.5rem 2rem 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    margin-top: 1.5rem;
+  }
+  
+  .section-header-with-icon {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .section-header-with-icon h2 {
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+  }
+  
+  .section-header-with-icon .section-icon {
+    color: #f97316;
+    font-size: 1.2rem;
+  }
+  
+  .section-header-with-icon .section-subtitle {
+    color: #64748b;
+    font-size: 0.85rem;
+    margin-left: auto;
+  }
+  
+  /* ===== TYPE STATS GRID ===== */
+  .type-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  
+  .type-stat-card {
+    position: relative;
+    padding: 1.5rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+  
+  .type-stat-card:hover {
+    transform: translateY(-4px);
+  }
+  
+  .type-stat-glow {
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 200%;
+    opacity: 0.03;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: glowPulse 4s ease-in-out infinite;
+  }
+  
+  @keyframes glowPulse {
+    0%, 100% { transform: scale(1); opacity: 0.03; }
+    50% { transform: scale(1.5); opacity: 0.08; }
+  }
+  
+  .type-stat-icon {
+    font-size: 2.5rem;
+    flex-shrink: 0;
+    padding: 0.8rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+  
+  .type-stat-card:hover .type-stat-icon {
+    transform: scale(1.1) rotate(-5deg);
+  }
+  
+  .type-stat-content {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .type-stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.3rem;
+  }
+  
+  .type-stat-name {
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: capitalize;
+  }
+  
+  .type-stat-emoji {
+    font-size: 1.2rem;
+  }
+  
+  .type-stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+  }
+  
+  .type-stat-bar-container {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.4rem;
+  }
+  
+  .type-stat-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease;
+  }
+  
+  .type-stat-percentage {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: #94a3b8;
+    font-size: 0.8rem;
+  }
+  
+  .percentage-icon {
+    font-size: 0.7rem;
+  }
+  
+  /* ===== CHART CONTAINER ===== */
+  .chart-container {
+    background: rgba(15, 23, 42, 0.4);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+  }
+  
+  .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  
+  .chart-header h3 {
+    color: #e2e8f0;
+    font-size: 1rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .chart-header h3 svg {
+    color: #f97316;
+  }
+  
+  .chart-total {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    padding: 0.3rem 0.8rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+  }
+  
+  .chart-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  
+  /* ============================================
+     RESPONSIVE - VEHICLES BY TYPE
+     ============================================ */
+  
+  @media (max-width: 1200px) {
+    .type-stats-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+  }
+  
+  @media (max-width: 992px) {
+    .type-stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .vehicles-by-type-section {
+      padding: 1rem;
+    }
+  
+    .type-stats-grid {
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+    }
+  
+    .type-stat-card {
+      padding: 1rem;
+    }
+  
+    .type-stat-icon {
+      font-size: 2rem;
+      padding: 0.6rem;
+    }
+  
+    .type-stat-number {
+      font-size: 1.5rem;
+    }
+  
+    .section-header-with-icon {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.3rem;
+    }
+  
+    .section-header-with-icon .section-subtitle {
+      margin-left: 0;
+    }
+  
+    .chart-container {
+      padding: 1rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .type-stats-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .type-stat-card {
+      padding: 0.8rem;
+    }
+  
+    .type-stat-icon {
+      font-size: 1.5rem;
+      padding: 0.5rem;
+    }
+  
+    .type-stat-number {
+      font-size: 1.2rem;
+    }
+  
+    .chart-wrapper {
+      height: 200px;
+    }
+  }
